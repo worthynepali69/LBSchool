@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumbini Boarding School | Estd. 2050 B.S.</title>
+    <meta name="description" content="Holistic Education in Chidiyakhola, Butwal. NEB Curriculum, Vocational Skills, and Cultural Values.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper Slider CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Lightbox for Gallery -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lbs-royal': '#1B365D',     /* Academic Blue */
+                        'lbs-gold': '#D4A017',      /* Heritage Gold */
+                        'lbs-saffron': '#E35B18',   /* Spiritual Energy */
+                        'lbs-cream': '#FDFBF7',     /* Warm Base */
+                        'lbs-red': '#C41E3A',       /* Passion/Friday */
+                        'lbs-green': '#10B981',     /* Nature/Health */
+                        'hill-1': '#166534',        /* Dark Green Hill */
+                        'hill-2': '#15803D',        /* Mid Green Hill */
+                        'hill-3': '#22C55E',        /* Light Green Hill */
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                        'hand': ['Kalam', 'cursive'],
+                    },
+                    borderRadius: {
+                        'super': '2.5rem',
+                        'ultra': '4rem',
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'cloud-move': 'cloudMove 80s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        cloudMove: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100vw)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Global Finishes --- */
+        body {
+            background-color: #FDFBF7;
+            color: #1B365D;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(27, 54, 93, 0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 25px 50px -12px rgba(27, 54, 93, 0.15);
+            border-color: #D4A017;
+        }
+
+        /* The "Curvier" School Photo Shape */
+        .school-frame {
+            border-radius: 60px 20px 60px 20px;
+            overflow: hidden;
+            box-shadow: 20px 20px 60px rgba(27, 54, 93, 0.1), -20px -20px 60px rgba(255, 255, 255, 0.8);
+            position: relative;
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+        .school-frame:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+
+        /* The CSS Hills (Parallax) */
+        .hill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            border-radius: 100% 100% 0 0;
+            z-index: 1;
+        }
+        .hill-1 { height: 160px; background: #166534; left: -10%; width: 120%; opacity: 0.9; animation: float 10s infinite reverse; }
+        .hill-2 { height: 120px; background: #15803D; left: -20%; width: 140%; opacity: 0.7; animation: float 12s infinite; }
+        .hill-3 { height: 80px; background: #22C55E; left: 0%; width: 110%; opacity: 0.5; animation: float 15s infinite reverse; }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.6;
+            filter: blur(20px);
+            animation: cloud-move 60s linear infinite;
+        }
+
+        /* Subject Card Interactions */
+        .subject-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .subject-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        /* Image Placeholder Styling */
+        .img-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .group:hover .img-cover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden relative selection:bg-lbs-gold selection:text-white">
+
+    <!-- Ambient Background Lights -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-0 -left-40 w-[600px] h-[600px] bg-blue-50 rounded-full mix-blend-multiply filter blur-[120px] opacity-60 animate-blob"></div>
+        <div class="absolute top-40 -right-40 w-[600px] h-[600px] bg-orange-50 rounded-full mix-blend-multiply filter blur-[120px] opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-20 left-1/3 w-[600px] h-[600px] bg-yellow-50 rounded-full mix-blend-multiply filter blur-[120px] opacity-60 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 z-50 bg-lbs-royal text-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center translate-y-20 opacity-0 transition-all duration-500 hover:bg-lbs-gold hover:scale-110 border-2 border-white">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- --- NAVIGATION --- -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 py-4">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="glass-card !rounded-full px-6 py-3 flex justify-between items-center !border-white/60 shadow-sm backdrop-blur-xl">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 relative transition-transform duration-500 group-hover:rotate-12">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-sm">
+                            <path d="M50 5 L63 35 H95 L69 54 L79 85 L50 65 L21 85 L31 54 L5 35 H37 L50 5Z" fill="#1B365D" stroke="#D4A017" stroke-width="2"/>
+                            <path d="M50 15 L58 38 H82 L62 52 L70 75 L50 60 L30 75 L38 52 L18 38 H42 L50 15Z" fill="white"/>
+                            <text x="50" y="32" font-family="serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#1B365D">B</text>
+                            <text x="28" y="60" font-family="serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#1B365D">L</text>
+                            <text x="72" y="60" font-family="serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#1B365D">S</text>
+                            <path d="M45 45 Q50 40 55 45 T60 50" stroke="#E35B18" stroke-width="2" fill="none"/> 
+                            <path d="M40 55 Q50 60 60 55" fill="#D4A017"/>
+                            <text x="30" y="82" font-size="6" fill="white" font-weight="bold">Estd</text>
+                            <text x="70" y="82" font-size="6" fill="white" font-weight="bold">2050</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold text-lbs-royal tracking-tight leading-none">LUMBINI</span>
+                        <span class="text-[10px] font-bold text-lbs-gold tracking-[0.3em] uppercase">Boarding School</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-600">
+                    <a href="#home" class="hover:text-lbs-royal transition relative group py-2">Home</a>
+                    <a href="#academics" class="hover:text-lbs-royal transition relative group py-2">Academics</a>
+                    <a href="#achievements" class="hover:text-lbs-royal transition relative group py-2">Achievements</a>
+                    <a href="#events" class="hover:text-lbs-royal transition relative group py-2">Events</a>
+                    <a href="#sports" class="hover:text-lbs-royal transition relative group py-2">Sports</a>
+                    <a href="#contact" class="px-8 py-3 bg-lbs-royal text-white rounded-full hover:bg-lbs-gold transition shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button class="lg:hidden text-3xl text-lbs-royal p-2 hover:text-lbs-gold transition" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white/98 backdrop-blur-xl hidden transition-all duration-300 opacity-0 flex flex-col items-center justify-center gap-8">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-4xl text-lbs-royal hover:rotate-90 transition duration-300"><i class="fas fa-times"></i></button>
+        <a href="#home" onclick="toggleMenu()" class="text-3xl font-serif text-lbs-royal hover:text-lbs-gold transition">Home</a>
+        <a href="#academics" onclick="toggleMenu()" class="text-3xl font-serif text-lbs-royal hover:text-lbs-gold transition">Academics</a>
+        <a href="#achievements" onclick="toggleMenu()" class="text-3xl font-serif text-lbs-royal hover:text-lbs-gold transition">Achievements</a>
+        <a href="#events" onclick="toggleMenu()" class="text-3xl font-serif text-lbs-royal hover:text-lbs-gold transition">Events</a>
+        <a href="#contact" onclick="toggleMenu()" class="px-10 py-4 bg-lbs-gold text-white rounded-full text-xl font-bold shadow-xl mt-4">Enquire Now</a>
+    </div>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="home" class="relative min-h-screen pt-32 pb-32 flex items-center overflow-hidden bg-gradient-to-b from-blue-50 via-white to-lbs-cream">
+        <!-- Moving Clouds -->
+        <div class="cloud w-32 h-10 top-20 left-10 opacity-30" style="animation-duration: 80s;"></div>
+        <div class="cloud w-48 h-16 top-40 left-1/2 opacity-20" style="animation-duration: 100s;"></div>
+        <div class="cloud w-24 h-8 top-10 right-20 opacity-40" style="animation-duration: 120s;"></div>
+
+        <div class="container mx-auto px-4 lg:px-8 relative z-20">
+            <div class="flex flex-col lg:flex-row items-center gap-12 xl:gap-24">
+                
+                <!-- Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white border border-orange-100 shadow-sm mb-8 group cursor-default hover:border-lbs-gold transition">
+                        <span class="flex h-3 w-3 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-lbs-royal transition">Manimukunda Administration</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl lg:text-7xl font-bold text-lbs-royal leading-[1.1] mb-8 drop-shadow-sm">
+                        Holistic Excellence <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-lbs-gold via-lbs-saffron to-lbs-red italic">Beside the Tinau.</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-lg lg:text-xl mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0">
+                        Welcome to <strong>Chidiyakhola Campus</strong>. We nurture every child's potential through a blend of rigorous academics, cultural values, and modern vocational skills amidst the serenity of Palpa Hills.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="px-10 py-4 bg-lbs-royal text-white rounded-full font-bold shadow-xl hover:shadow-2xl hover:bg-blue-900 transition transform hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                            Admissions Open <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </a>
+                        <button onclick="document.getElementById('academics').scrollIntoView({behavior: 'smooth'})" class="px-10 py-4 bg-white text-lbs-royal border border-slate-200 rounded-full font-bold shadow-sm hover:border-lbs-gold hover:text-lbs-gold transition flex items-center justify-center gap-2">
+                            <i class="fas fa-graduation-cap"></i> Academic Path
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image Component (Hero School Pic) -->
+                <div class="lg:w-1/2 relative w-full max-w-lg mx-auto" data-aos="fade-left" data-aos-duration="1200">
+                    <div class="school-frame w-full aspect-[4/5] bg-gray-200 group relative">
+                        <img src="school pic.png" class="w-full h-full object-cover scale-110 transition duration-[2s]" alt="School Campus">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lbs-royal/90 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-12 left-10 text-white z-20">
+                            <p class="font-hand text-3xl text-lbs-gold mb-1">Welcome to</p>
+                            <p class="font-serif text-4xl font-bold">LBS Campus</p>
+                            <p class="text-sm mt-2 opacity-90 flex items-center gap-2 font-sans tracking-wide">
+                                <i class="fas fa-map-marker-alt text-lbs-gold"></i> Chidiyakhola, Butwal
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CSS HILLS -->
+        <div class="absolute bottom-0 left-0 w-full h-40 overflow-hidden pointer-events-none z-10">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+            <div class="hill hill-3"></div>
+        </div>
+    </section>
+
+    <!-- --- ACADEMICS: REALISTIC NEB CURRICULUM --- -->
+    <section id="academics" class="py-32 relative bg-white">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-lbs-gold font-bold tracking-widest uppercase text-xs bg-orange-50 px-4 py-2 rounded-full border border-orange-100">NEB Curriculum Framework</span>
+                <h2 class="font-serif text-4xl lg:text-6xl font-bold text-lbs-royal mt-6 mb-8">Academics with Purpose</h2>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    We diligently follow the National Examination Board (NEB) syllabus. However, we believe real education prepares you for life, not just exams. That's why we emphasize <strong>Vocational Skills</strong> and <strong>Health Education</strong> alongside core subjects.
+                </p>
+            </div>
+
+            <!-- 1. CORE SUBJECTS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Math -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-orange-200 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-calculator"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">C. Maths</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Arithmetic to Algebra. Taught with a focus on logical problem solving for higher studies.</p>
+                    <span class="text-[10px] font-bold text-orange-600 uppercase bg-orange-50 px-2 py-1 rounded">Compulsory</span>
+                </div>
+                <!-- Science -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-blue-200 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-flask"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">Science</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Physics, Chemistry, Biology. Regular lab sessions ensure practical understanding.</p>
+                    <span class="text-[10px] font-bold text-blue-600 uppercase bg-blue-50 px-2 py-1 rounded">Compulsory</span>
+                </div>
+                <!-- English -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-purple-200 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-500 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-book-open"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">English</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Grammar, creative writing, and literature. Emphasis on fluent public speaking.</p>
+                    <span class="text-[10px] font-bold text-purple-600 uppercase bg-purple-50 px-2 py-1 rounded">Compulsory</span>
+                </div>
+                <!-- Nepali -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-red-200 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-red-500 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-flag"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">Nepali</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Deep dive into Nepali Byakaran (Grammar) and Sahitya. Celebrating our mother tongue.</p>
+                    <span class="text-[10px] font-bold text-red-600 uppercase bg-red-50 px-2 py-1 rounded">Compulsory</span>
+                </div>
+                <!-- Social -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-green-200 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-500 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-globe-asia"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">Social Studies</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">History, Geography, Civics. Field trips to Lumbini and historical sites are integral.</p>
+                    <span class="text-[10px] font-bold text-green-600 uppercase bg-green-50 px-2 py-1 rounded">Compulsory</span>
+                </div>
+                <!-- Computer -->
+                <div class="subject-card bg-white p-8 rounded-[2rem] shadow-card hover:border-slate-300 transition group text-left border border-slate-100">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600 text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-laptop-code"></i></div>
+                    <h4 class="font-serif font-bold text-2xl text-slate-800 mb-2">Computer</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">QBASIC programming, Office packages, and digital safety. Practical labs from Grade 1.</p>
+                    <span class="text-[10px] font-bold text-slate-600 uppercase bg-slate-100 px-2 py-1 rounded">Technical</span>
+                </div>
+            </div>
+
+            <!-- 2. LIGHTER INTERACTIVE UI: VOCATIONAL & HEALTH -->
+            <div id="vocational" class="grid lg:grid-cols-2 gap-12">
+                <!-- Card A: Vocational (Light & Bright) -->
+                <div class="bg-gradient-to-br from-orange-50 via-white to-yellow-50 rounded-[2.5rem] p-10 border border-orange-100 relative overflow-hidden shadow-lg group transition hover:-translate-y-2">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="bg-lbs-gold text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">LBS Exclusive</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-lbs-royal mb-4">Vocational (OBTE)</h3>
+                        <p class="text-slate-600 mb-8 text-sm leading-relaxed max-w-md">
+                            We teach <strong>Occupation, Business & Tech Education</strong> practically. Students learn to create, manage, and sell products.
+                        </p>
+                        <div class="flex gap-6">
+                            <div class="text-center group/icon">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-orange-500 text-xl mb-2 group-hover/icon:scale-110 transition"><i class="fas fa-cut"></i></div>
+                                <span class="text-xs font-bold text-slate-500">Crafts</span>
+                            </div>
+                            <div class="text-center group/icon">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-blue-500 text-xl mb-2 group-hover/icon:scale-110 transition"><i class="fas fa-chart-line"></i></div>
+                                <span class="text-xs font-bold text-slate-500">Business</span>
+                            </div>
+                            <div class="text-center group/icon">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-red-500 text-xl mb-2 group-hover/icon:scale-110 transition"><i class="fas fa-utensils"></i></div>
+                                <span class="text-xs font-bold text-slate-500">Cooking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card B: Health (Light & Fresh) -->
+                <div class="bg-gradient-to-br from-emerald-50 via-white to-green-50 rounded-[2.5rem] p-10 border border-emerald-100 relative overflow-hidden shadow-lg transition hover:-translate-y-2">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                             <span class="bg-emerald-500 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">Life Skill</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-emerald-900 mb-4">Health & Env.</h3>
+                        <p class="text-emerald-800 mb-8 text-sm leading-relaxed max-w-md font-medium">
+                            <strong>EPH</strong> is vital. We discuss personal hygiene, mental well-being, reproductive health, and community sanitation.
+                        </p>
+                         <div class="flex gap-3">
+                             <div class="px-4 py-2 bg-white rounded-lg shadow-sm text-xs font-bold text-emerald-600 flex items-center gap-2">
+                                 <i class="fas fa-hands-wash"></i> Hygiene
+                             </div>
+                             <div class="px-4 py-2 bg-white rounded-lg shadow-sm text-xs font-bold text-emerald-600 flex items-center gap-2">
+                                 <i class="fas fa-brain"></i> Mental Health
+                             </div>
+                             <div class="px-4 py-2 bg-white rounded-lg shadow-sm text-xs font-bold text-emerald-600 flex items-center gap-2">
+                                 <i class="fas fa-seedling"></i> Nature
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- ACHIEVEMENTS & SOCIAL IMPACT --- -->
+    <section id="achievements" class="py-24 bg-lbs-cream border-y border-orange-100 relative">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold text-lbs-royal">Achievements & Impact</h2>
+                <p class="text-slate-500 mt-2">Excellence in Competition. Service in Community.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 mb-16">
+                <!-- Awards Card -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition duration-500 border border-slate-100 group">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-serif font-bold text-slate-800">District Champions</h3>
+                        <i class="fas fa-trophy text-3xl text-yellow-500 animate-bounce"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-sm">Our students consistently shine in Inter-School competitions, from Taekwondo to Oratory contests.</p>
+                    <div class="rounded-3xl overflow-hidden h-64 relative group/img mb-4">
+                        <a href="award.png" data-lightbox="awards" data-title="Award Ceremony">
+                            <img src="award.png" class="img-cover" alt="Award Ceremony">
+                        </a>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6 pointer-events-none">
+                            <p class="text-white font-bold">Inter-School Winners</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                        <a href="medal.png" data-lightbox="awards" data-title="Winning Moment">
+                             <img src="medal.png" class="h-20 w-24 object-cover rounded-xl cursor-pointer hover:opacity-80 transition" alt="Winner 2">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Impact Card -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition duration-500 border border-slate-100 group">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-serif font-bold text-slate-800">Social Impact</h3>
+                        <i class="fas fa-hands-helping text-3xl text-lbs-red"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-sm">Through Jr. Red Cross and Bal Club, we engage in plantation, cleaning campaigns, and awareness rallies.</p>
+                    <div class="rounded-3xl overflow-hidden h-64 relative group/img mb-4">
+                         <a href="plantation.png" data-lightbox="social" data-title="Plantation Program">
+                             <img src="plantation.png" class="img-cover" alt="Plantation">
+                         </a>
+                         <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6 pointer-events-none">
+                            <p class="text-white font-bold">Plantation Program</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                         <a href="election.png" data-lightbox="social" data-title="Model Election">
+                             <img src="election.png" class="h-20 w-24 object-cover rounded-xl cursor-pointer hover:opacity-80 transition" alt="Election">
+                         </a>
+                         <a href="lumbinibatika.png" data-lightbox="social" data-title="Lumbini Batika Wall Collage">
+                             <img src="lumbinibatika.png" class="h-20 w-24 object-cover rounded-xl cursor-pointer hover:opacity-80 transition" alt="Wall Collage">
+                         </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- EVENTS: LUMBINI LIFE (Gallery) --- -->
+    <section id="events" class="py-24 bg-white relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-lbs-red font-bold tracking-widest uppercase text-sm bg-red-50 px-4 py-2 rounded-full">Lumbini Life</span>
+                <h2 class="font-serif text-4xl lg:text-6xl font-bold text-lbs-royal mt-6 mb-6">Celebrations & Culture</h2>
+                <p class="text-slate-500">A vibrant calendar of festivals, learning, and joy.</p>
+                <!-- VIEW MORE BUTTON -->
+                <div class="mt-8">
+                    <button onclick="document.getElementById('gallery-modal').classList.remove('hidden')" class="px-8 py-3 bg-lbs-royal text-white rounded-full font-bold shadow-lg hover:bg-lbs-gold transition flex items-center gap-2 mx-auto">
+                        <i class="fas fa-images"></i> View Full Gallery
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Masonry Grid -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                
+                <!-- Krishna Janmastami -->
+                <div class="break-inside-avoid rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg hover:shadow-2xl transition">
+                    <a href="Krishna.png" data-lightbox="events" data-title="Krishna Janmastami Celebration">
+                        <img src="Krishna.png" class="w-full object-cover transition duration-700 group-hover:scale-105" alt="Krishna Janmastami">
+                    </a>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <h3 class="text-white font-bold text-xl">Krishna Janmastami</h3>
+                        <p class="text-slate-200 text-xs">Little Krishnas & Radhas</p>
+                    </div>
+                </div>
+
+                <!-- Saraswati Puja (Featured) -->
+                <div class="break-inside-avoid rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg hover:shadow-2xl transition">
+                    <a href="puja.png" data-lightbox="events" data-title="Saraswati Puja">
+                        <img src="puja.png" class="w-full object-cover transition duration-700 group-hover:scale-105" alt="Saraswati Puja">
+                    </a>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <h3 class="text-white font-bold text-xl">Saraswati Puja</h3>
+                        <p class="text-slate-200 text-xs">Worship of Knowledge</p>
+                    </div>
+                </div>
+
+                <!-- Cultural Dance -->
+                <div class="break-inside-avoid rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg hover:shadow-2xl transition">
+                    <a href="dancers.png" data-lightbox="events" data-title="Cultural Dance Performance">
+                        <img src="dancers.png" class="w-full object-cover transition duration-700 group-hover:scale-105" alt="Teej Dance">
+                    </a>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <h3 class="text-white font-bold text-xl">Cultural Dance</h3>
+                        <p class="text-slate-200 text-xs">Teej Special Performance</p>
+                    </div>
+                </div>
+
+                 <!-- Akshararambha -->
+                 <div class="break-inside-avoid rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg hover:shadow-2xl transition">
+                    <a href="firstday.png" data-lightbox="events" data-title="Akshararambha Ceremony">
+                        <img src="firstday.png" class="w-full object-cover transition duration-700 group-hover:scale-105" alt="Akshararambha">
+                    </a>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <h3 class="text-white font-bold text-xl">Akshararambha</h3>
+                        <p class="text-slate-200 text-xs">First letters for toddlers</p>
+                    </div>
+                </div>
+
+                <!-- Food Festival (Fun) -->
+                 <div class="break-inside-avoid rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg hover:shadow-2xl transition">
+                    <a href="foodfestival.png" data-lightbox="events" data-title="Food Festival">
+                        <img src="foodfestival.png" class="w-full object-cover transition duration-700 group-hover:scale-105" alt="Food Festival">
+                    </a>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end pointer-events-none">
+                        <h3 class="text-white font-bold text-xl">Food Festival</h3>
+                        <p class="text-slate-200 text-xs">Delicious Creations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL GALLERY MODAL (Hidden by Default) -->
+    <div id="gallery-modal" class="fixed inset-0 z-[70] bg-white/95 hidden overflow-y-auto backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-12">
+            <div class="flex justify-between items-center mb-8 sticky top-0 bg-white/95 p-4 z-50 border-b border-slate-100">
+                <h2 class="font-serif text-3xl font-bold text-lbs-royal">Full Photo Gallery</h2>
+                <button onclick="document.getElementById('gallery-modal').classList.add('hidden')" class="p-2 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 transition">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Grid of ALL uploaded images for lightbox -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <a href="Krishna.png" data-lightbox="full-gallery" data-title="Krishna Janmastami"><img src="Krishna.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="dancers.png" data-lightbox="full-gallery" data-title="Cultural Dance"><img src="dancers.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="plantation.png" data-lightbox="full-gallery" data-title="Plantation"><img src="plantation.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="lumbinibatika.png" data-lightbox="full-gallery" data-title="Wall Collage"><img src="lumbinibatika.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="election.png" data-lightbox="full-gallery" data-title="Model Election"><img src="election.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="medal.png" data-lightbox="full-gallery" data-title="Trophy"><img src="medal.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="award.png" data-lightbox="full-gallery" data-title="Award Ceremony"><img src="award.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="firstday.png" data-lightbox="full-gallery" data-title="Akshararambha"><img src="firstday.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="puja.png" data-lightbox="full-gallery" data-title="Saraswati Puja"><img src="puja.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="foodfestival.png" data-lightbox="full-gallery" data-title="Food Festival"><img src="foodfestival.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="dashain.png" data-lightbox="full-gallery" data-title="Dashain Celebration"><img src="dashain.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="drawing contest.png" data-lightbox="full-gallery" data-title="Drawing Contest"><img src="drawing contest.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="healthcheckup.png" data-lightbox="full-gallery" data-title="Health Checkup"><img src="healthcheckup.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="radhakrishna.png" data-lightbox="full-gallery" data-title="Radha Krishna"><img src="radhakrishna.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="singers.png" data-lightbox="full-gallery" data-title="Singers"><img src="singers.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="tour.png" data-lightbox="full-gallery" data-title="School Tour"><img src="tour.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="trek.png" data-lightbox="full-gallery" data-title="Trek"><img src="trek.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+                <a href="artist.png" data-lightbox="full-gallery" data-title="Artist"><img src="artist.png" class="rounded-lg h-48 w-full object-cover hover:opacity-80 transition"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- SPORTS --- -->
+    <section id="sports" class="py-32 bg-lbs-cream overflow-hidden relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div class="md:w-1/2">
+                    <span class="text-lbs-royal font-bold uppercase tracking-widest text-xs">Physical Education</span>
+                    <h2 class="font-serif text-4xl lg:text-6xl font-bold text-lbs-royal mt-4">Champions Arena</h2>
+                    <p class="text-slate-500 mt-4 text-lg">
+                        Four Houses. One Spirit. Sports teach discipline, teamwork, and resilience.
+                    </p>
+                </div>
+                
+                <!-- Custom Navigation -->
+                <div class="flex gap-4 mt-8 md:mt-0">
+                    <button class="swiper-prev w-14 h-14 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 hover:bg-lbs-royal hover:border-lbs-royal hover:text-white transition text-xl"><i class="fas fa-arrow-left"></i></button>
+                    <button class="swiper-next w-14 h-14 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 hover:bg-lbs-royal hover:border-lbs-royal hover:text-white transition text-xl"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Main Swiper -->
+            <div class="swiper sportsSwiper mb-24">
+                <div class="swiper-wrapper pb-10">
+                    <!-- Slide 1: Cricket -->
+                    <div class="swiper-slide">
+                        <div class="h-[450px] rounded-[2rem] overflow-hidden relative group cursor-pointer shadow-xl">
+                            <img src="futurecricketstar.png" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Cricket">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+                                <i class="fas fa-baseball-ball text-4xl text-orange-500 mb-4"></i>
+                                <h3 class="text-white font-bold text-3xl font-serif">Cricket</h3>
+                                <p class="text-slate-300 text-sm mt-2">Regular net practice & district tournaments.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Slide 2: Football -->
+                     <div class="swiper-slide">
+                        <div class="h-[450px] rounded-[2rem] overflow-hidden relative group bg-green-900 cursor-pointer shadow-xl">
+                             <div class="w-full h-full flex items-center justify-center text-white/10"><i class="fas fa-futbol text-[10rem]"></i></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+                                <i class="fas fa-futbol text-4xl text-white mb-4"></i>
+                                <h3 class="text-white font-bold text-3xl font-serif">Football</h3>
+                                <p class="text-slate-300 text-sm mt-2">The most popular inter-house tournament event.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Slide 3: Basketball -->
+                     <div class="swiper-slide">
+                        <div class="h-[450px] rounded-[2rem] overflow-hidden relative group bg-blue-900 cursor-pointer shadow-xl">
+                             <div class="w-full h-full flex items-center justify-center text-white/10"><i class="fas fa-basketball-ball text-[10rem]"></i></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+                                <i class="fas fa-basketball-ball text-4xl text-orange-400 mb-4"></i>
+                                <h3 class="text-white font-bold text-3xl font-serif">Basketball</h3>
+                                <p class="text-slate-300 text-sm mt-2">Dedicated court for boys & girls. Professional coaching.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Slide 4: TT -->
+                     <div class="swiper-slide">
+                        <div class="h-[450px] rounded-[2rem] overflow-hidden relative group bg-slate-800 cursor-pointer shadow-xl">
+                             <div class="w-full h-full flex items-center justify-center text-white/10"><i class="fas fa-table-tennis text-[10rem]"></i></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+                                <i class="fas fa-table-tennis text-4xl text-green-400 mb-4"></i>
+                                <h3 class="text-white font-bold text-3xl font-serif">Table Tennis</h3>
+                                <p class="text-slate-300 text-sm mt-2">Indoor hall facilities for agility training.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-lbs-royal text-white pt-24 pb-12 border-t-8 border-lbs-gold relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-blue-900 rounded-full filter blur-[120px] opacity-30 pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-4 mb-8">
+                        <!-- Small Logo -->
+                        <div class="w-10 h-10 bg-white rounded-full p-1">
+                             <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 5 L63 35 H95 L69 54 L79 85 L50 65 L21 85 L31 54 L5 35 H37 L50 5Z" fill="#1B365D" stroke="#D4A017" stroke-width="4"/>
+                             </svg>
+                        </div>
+                        <span class="font-serif text-3xl font-bold tracking-tight">LUMBINI</span>
+                    </div>
+                    <p class="text-blue-200 text-sm mb-8 leading-relaxed max-w-md">
+                        Estd. 2050 B.S. | Chidiyakhola, Butwal<br>
+                        A legacy of holistic education under Manimukunda Administration. Empowering the youth of Nepal with skills and values.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lbs-gold mb-6 uppercase text-sm tracking-wider">Explore</h4>
+                    <ul class="space-y-3 text-sm text-blue-200">
+                        <li><a href="#academics" class="hover:text-white transition">NEB Curriculum</a></li>
+                        <li><a href="#achievements" class="hover:text-white transition">Achievements</a></li>
+                        <li><a href="#events" class="hover:text-white transition">Gallery</a></li>
+                        <li><a href="#sports" class="hover:text-white transition">Sports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lbs-gold mb-6 uppercase text-sm tracking-wider">Contact</h4>
+                    <ul class="space-y-4 text-sm text-blue-200">
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-lbs-gold"></i><span>Chidiyakhola, Butwal<br>Near Cable Car Station</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone text-lbs-gold"></i><span>+977-71-XXXXXX</span></li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-lbs-gold"></i><span>info@lumbini.edu.np</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-blue-400">
+                <p>&copy; 2025 Lumbini Boarding School. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Designed with <i class="fas fa-heart text-red-500"></i> in Nepal.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Animation Init
+        AOS.init({ duration: 1000, once: true, offset: 60 });
+
+        // 2. Swiper Init
+        const swiper = new Swiper('.sportsSwiper', {
+            slidesPerView: 1.1,
+            spaceBetween: 20,
+            navigation: { nextEl: '.swiper-next', prevEl: '.swiper-prev' },
+            breakpoints: {
+                640: { slidesPerView: 2.1, spaceBetween: 24 },
+                1024: { slidesPerView: 3.2, spaceBetween: 32 },
+            }
+        });
+
+        // 3. Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 20) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+                backToTop.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+                backToTop.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        // 4. Mobile Menu Logic
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            setTimeout(() => menu.classList.toggle('opacity-0'), 10);
+        }
+    </script>
+</body>
+</html>
